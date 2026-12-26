@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-snevia-bg: #111018;
+  --color-snevia-sidebar: #171522;
+  --color-snevia-card: #1c1a27;
+  --color-snevia-surface: #262236;
+  --color-snevia-purple: #7c3aed;
+  --color-snevia-purple-hover: #8b4cf0;
+  --color-snevia-lavender: #a78bfa;
+  --color-snevia-accent: #d8c7ff;
+  --color-snevia-text: #f5f3fa;
+  --color-snevia-muted: #a5a0b2;
+  --color-snevia-border: rgba(167, 139, 250, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111018;
+    color: #f5f3fa;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, textarea, select {
+    &:focus-visible {
+      outline: 2px solid #a78bfa;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Custom range slider for Rain Ambience */
+.snevia-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #262236;
+  cursor: pointer;
+}
+
+.snevia-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #a78bfa;
+  border: 2px solid #1c1a27;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snevia-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.snevia-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #a78bfa;
+  border: 2px solid #1c1a27;
+}
+
+/* Subtle dark scrollbars */
+.snevia-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.snevia-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.snevia-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.22);
+  border-radius: 9999px;
+}
+
+.snevia-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

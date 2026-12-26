@@ -1,0 +1,6 @@
+{
+  "name": "Snevia",
+  "description": "Plan your day, stay focused with a Pomodoro timer and rain ambience, track academic progress, and study smarter with an integrated study chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
