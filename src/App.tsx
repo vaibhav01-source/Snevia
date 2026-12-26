@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Home,
   LayoutDashboard,
   ListChecks,
   Menu,
@@ -274,21 +275,33 @@ export default function App() {
             })}
           </nav>
 
-          {/* Bottom Goal Card */}
-          <div className="mt-auto rounded-2xl border border-[rgba(167,139,250,0.14)] bg-[#1C1A27] p-4">
-            <p className="text-xs font-semibold text-[#D8C7FF]">Today's goal</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#A5A0B2]">
-              {pendingCount === 0
-                ? "All tasks done. Amazing work!"
-                : `Finish at least 1 of ${pendingCount} pending task${pendingCount === 1 ? "" : "s"}.`}
-            </p>
+          {/* Back to Home button */}
+          <div className="mt-auto space-y-4">
             <button
               type="button"
-              onClick={() => handleSwitchView("tasks")}
-              className="mt-3 w-full rounded-xl border border-[rgba(167,139,250,0.14)] bg-[#262236] px-3 py-2 text-xs font-medium text-[#F5F3FA] transition-colors hover:border-[#A78BFA]"
+              onClick={handleBackToLanding}
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#A5A0B2] transition-colors hover:bg-[#262236] hover:text-[#F5F3FA]"
             >
-              View tasks
+              <Home className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">Back to Home</span>
             </button>
+
+            {/* Bottom Goal Card */}
+            <div className="rounded-2xl border border-[rgba(167,139,250,0.14)] bg-[#1C1A27] p-4">
+              <p className="text-xs font-semibold text-[#D8C7FF]">Today's goal</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A5A0B2]">
+                {pendingCount === 0
+                  ? "All tasks done. Amazing work!"
+                  : `Finish at least 1 of ${pendingCount} pending task${pendingCount === 1 ? "" : "s"}.`}
+              </p>
+              <button
+                type="button"
+                onClick={() => handleSwitchView("tasks")}
+                className="mt-3 w-full rounded-xl border border-[rgba(167,139,250,0.14)] bg-[#262236] px-3 py-2 text-xs font-medium text-[#F5F3FA] transition-colors hover:border-[#A78BFA]"
+              >
+                View tasks
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -316,16 +329,26 @@ export default function App() {
               <span className="text-sm font-medium text-[#A5A0B2]">{formattedToday}</span>
             </div>
 
-            {activeView !== "chat" && (
+            <div className="flex shrink-0 items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => setChatDrawerOpen((prev) => !prev)}
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[rgba(167,139,250,0.2)] bg-[#1C1A27] px-3.5 py-2 text-xs font-semibold text-[#D8C7FF] transition-colors hover:border-[#A78BFA] hover:bg-[#262236]"
+                onClick={handleBackToLanding}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[rgba(167,139,250,0.14)] bg-[#1C1A27] px-3 py-2 text-xs font-medium text-[#A5A0B2] transition-colors hover:border-[#A78BFA] hover:text-[#F5F3FA]"
               >
-                <MessageSquare className="h-3.5 w-3.5" />
-                Ask Assistant
+                <Home className="h-3.5 w-3.5" />
+                Home
               </button>
-            )}
+              {activeView !== "chat" && (
+                <button
+                  type="button"
+                  onClick={() => setChatDrawerOpen((prev) => !prev)}
+                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[rgba(167,139,250,0.2)] bg-[#1C1A27] px-3.5 py-2 text-xs font-semibold text-[#D8C7FF] transition-colors hover:border-[#A78BFA] hover:bg-[#262236]"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  Ask Assistant
+                </button>
+              )}
+            </div>
           </header>
 
           <main className="mx-auto w-full max-w-6xl flex-1 p-6 pb-16">
